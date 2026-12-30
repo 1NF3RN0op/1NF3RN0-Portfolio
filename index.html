@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Portfolio — Shared Design File</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient soft pastel background layer -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="blob blob-coral"></div>
+    <div class="blob blob-blue"></div>
+    <div class="blob blob-rose"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Top Shared-Design-File Toolbar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <div class="file-pill">
+        <span class="status-dot" title="Live file"></span>
+        <span class="file-name" id="canvasLabel">Personal_Profile.fig</span>
+      </div>
+      <div class="coord-readout mono" id="coordReadout">X: 0640 &nbsp; Y: 0320</div>
+    </div>
+
+    <nav class="topbar-nav" id="topbarNav" aria-label="Primary Navigation">
+      <span class="nav-liquid-glass" id="navLiquidGlass" aria-hidden="true"></span>
+      <a href="#intro">Who I Am</a>
+      <a href="#doing">What I Do</a>
+      <a href="#education">Education</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#socials">Socials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" class="tool-btn" id="themeToggleBtn" aria-pressed="false" title="Toggle light/dark theme">
+        <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="themeLabel">Dark</span>
+      </button>
+      <button type="button" class="tool-btn" id="toggleBlueprintBtn" aria-pressed="false" title="Toggle design file wireframe & handles">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>Blueprint</span>
+      </button>
+      <button type="button" class="tool-btn tool-btn-primary" id="replayBuildBtn" title="Replay 20-cursor Agentic Build animation">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5v14l11-7z"></path>
+        </svg>
+        <span>Replay Build</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: Agentic Build Canvas -->
+    <section class="hero-stage" id="hero">
+      <div class="hero-frame" id="heroFrame">
+        <!-- Architectural drafting lines that draw in -->
+        <div class="draft-lines" aria-hidden="true">
+          <span class="draft-v v1"></span>
+          <span class="draft-v v2"></span>
+          <span class="draft-v v3"></span>
+          <span class="draft-h h1"></span>
+          <span class="draft-h h2"></span>
+        </div>
+
+        <!-- Hero Giant Editorial Serif Word (behind portrait) -->
+        <div class="hero-word-wrap build-item" data-phase="2">
+          <div class="figma-box figma-box-coral">
+            <span class="handle tl"></span>
+            <span class="handle tr"></span>
+            <span class="handle bl"></span>
+            <span class="handle br"></span>
+            <span class="dim-tag mono" id="heroWordDim">display / Instrument Serif</span>
+            <h1 class="hero-display-word" id="heroDisplayWord">Your Name</h1>
+          </div>
+        </div>
+
+        <!-- Foreground Cutout Portrait -->
+        <div class="hero-portrait-wrap build-item" data-phase="4">
+          <div class="figma-box figma-box-magenta">
+            <span class="handle tl"></span>
+            <span class="handle tr"></span>
+            <span class="handle bl"></span>
+            <span class="handle br"></span>
+            <span class="dim-tag mono">layer: portrait_cutout.png</span>
+            <img
+              id="heroPortrait"
+              src="./assets/portrait-cutout.png"
+              alt="Portrait cutout"
+              class="hero-portrait-img"
+            />
+          </div>
+        </div>
+
+        <!-- Handwritten Tilted "AKA - INFERNO" Tag (Bellaboo font) -->
+        <div class="hero-alias-wrap build-item" data-phase="4">
+          <div class="figma-box figma-box-violet">
+            <span class="handle tl"></span>
+            <span class="handle tr"></span>
+            <span class="handle bl"></span>
+            <span class="handle br"></span>
+            <span class="dim-tag mono">text: BELLABOO · -16°</span>
+            <span class="hero-alias-text" id="heroAliasText">AKA - INFERNO</span>
+          </div>
+        </div>
+
+        <!-- Floating Left Bio Card -->
+        <aside class="hero-card hero-card-left build-item" data-phase="3">
+          <div class="figma-box figma-box-blue">
+            <span class="handle tl"></span>
+            <span class="handle tr"></span>
+            <span class="handle bl"></span>
+            <span class="handle br"></span>
+            <span class="dim-tag mono">Component / Mini_Bio</span>
+            <div class="quick-connect-label mono">ABOUT ME</div>
+            <p class="hero-bio-text" id="heroBioText"></p>
+          </div>
+        </aside>
+
+        <!-- Floating Right Connect Card -->
+        <aside class="hero-card hero-card-right build-item" data-phase="3">
+          <div class="figma-box figma-box-emerald">
+            <span class="handle tl"></span>
+            <span class="handle tr"></span>
+            <span class="handle bl"></span>
+            <span class="handle br"></span>
+            <span class="dim-tag mono">Component / Quick_Connect</span>
+            <div class="quick-connect-label mono">DIRECT ACCESS</div>
+            <a href="#contact" class="quick-email-link" id="heroEmailLink">youremail@example.com</a>
+            <div class="quick-social-pills" id="heroSocialPills"></div>
+            <div class="hero-cta-row">
+              <a href="#intro" class="btn-solid">Explore Profile</a>
+              <a href="#contact" class="btn-outline">Say Hello</a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Bottom Canvas Ruler Strip -->
+        <div class="hero-ruler mono build-item" data-phase="4">
+          <span id="heroLocation">Your City, Country</span>
+          <span class="ruler-sep">•</span>
+          <span>Frame 1440 × 820</span>
+          <span class="ruler-sep">•</span>
+          <span>Scroll to inspect layers ↓</span>
+        </div>
+
+        <!-- 20 Multiplayer Cursors Layer -->
+        <div class="cursors-layer" id="cursorsLayer" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: WHO I AM -->
+    <section class="section container reveal-section" id="intro">
+      <div class="section-header">
+        <span class="eyebrow mono" id="aboutEyebrow">01 / WHO I AM</span>
+        <span class="section-layer-tag mono">Frame / About_Me</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-lead">
+          <h2 class="section-title serif-accent" id="aboutTitle">
+            A curious mind building thoughtful work at the intersection of technology &amp; design.
+          </h2>
+          <div class="about-paragraphs" id="aboutBio"></div>
+        </div>
+        <div class="facts-panel">
+          <div class="panel-header mono">
+            <span>SPECIFICATIONS</span>
+            <span>4 ITEMS</span>
+          </div>
+          <div class="facts-grid" id="factsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WHAT I'M DOING -->
+    <section class="section container reveal-section" id="doing">
+      <div class="section-header">
+        <span class="eyebrow mono" id="doingEyebrow">02 / WHAT I'M DOING</span>
+        <span class="section-layer-tag mono">Frame / Current_Focus</span>
+      </div>
+      <h2 class="section-title" id="doingTitle">Current focus, projects &amp; everyday craft.</h2>
+      <div class="doing-grid" id="doingGrid"></div>
+    </section>
+
+    <!-- SECTION 3: EDUCATIONAL RECORDS -->
+    <section class="section container reveal-section" id="education">
+      <div class="section-header">
+        <span class="eyebrow mono" id="eduEyebrow">03 / EDUCATIONAL RECORDS</span>
+        <span class="section-layer-tag mono">Frame / Education_Timeline</span>
+      </div>
+      <h2 class="section-title" id="eduTitle">Academic background &amp; milestones.</h2>
+      <div class="education-timeline" id="educationTimeline"></div>
+    </section>
+
+    <!-- SECTION 4: HOBBIES -->
+    <section class="section container reveal-section" id="hobbies">
+      <div class="section-header">
+        <span class="eyebrow mono" id="hobbiesEyebrow">04 / HOBBIES</span>
+        <span class="section-layer-tag mono">Frame / Off_Duty</span>
+      </div>
+      <h2 class="section-title" id="hobbiesTitle">Off-duty mode: what keeps me entertained.</h2>
+      <div class="hobbies-grid" id="hobbiesGrid"></div>
+    </section>
+
+    <!-- SECTION 5: SOCIAL HANDLES -->
+    <section class="section container reveal-section" id="socials">
+      <div class="section-header">
+        <span class="eyebrow mono">05 / SOCIAL HANDLES</span>
+        <span class="section-layer-tag mono">Frame / Social_Directory</span>
+      </div>
+      <h2 class="section-title">Connect across platforms.</h2>
+      <div class="socials-grid" id="socialsGrid"></div>
+    </section>
+
+    <!-- SECTION 5: CONTACT & MAIL -->
+    <section class="section container reveal-section" id="contact">
+      <div class="section-header">
+        <span class="eyebrow mono" id="contactEyebrow">05 / CONTACT &amp; MAIL</span>
+        <span class="section-layer-tag mono">Frame / Direct_Message</span>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-info-card">
+          <h2 class="section-title" id="contactTitle">Let's start a conversation.</h2>
+          <p class="contact-subtitle" id="contactSubtitle"></p>
+
+          <div class="contact-methods">
+            <div class="contact-method-item">
+              <div class="method-label mono">EMAIL</div>
+              <div class="method-value-row">
+                <a href="mailto:youremail@example.com" class="method-link" id="contactEmailLink">youremail@example.com</a>
+                <button type="button" class="copy-chip mono" id="copyEmailBtn">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-method-item">
+              <div class="method-label mono">PHONE / WHATSAPP</div>
+              <div class="method-value-row">
+                <span class="method-text" id="contactPhoneText">+880 1XXX-XXXXXX</span>
+                <button type="button" class="copy-chip mono" id="copyPhoneBtn">Copy</button>
+              </div>
+            </div>
+
+            <div class="contact-method-item">
+              <div class="method-label mono">LOCATION</div>
+              <div class="method-value-row">
+                <span class="method-text" id="contactAddressText">Your City, Country</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form-card" id="contactForm">
+          <div class="panel-header mono">
+            <span>COMPOSE MAIL</span>
+            <span>DIRECT DRAFT</span>
+          </div>
+          <label class="field">
+            <span class="field-label mono">YOUR NAME</span>
+            <input type="text" id="senderName" placeholder="e.g. Alex Rahman" required />
+          </label>
+          <label class="field">
+            <span class="field-label mono">YOUR EMAIL</span>
+            <input type="email" id="senderEmail" placeholder="alex@domain.com" required />
+          </label>
+          <label class="field">
+            <span class="field-label mono">MESSAGE</span>
+            <textarea id="senderMessage" rows="4" placeholder="Hi! I saw your portfolio and wanted to reach out about..." required></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn-solid">Open in Mail App</button>
+            <button type="button" class="btn-outline" id="copyDraftBtn">Copy Message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-left">
+      <span class="mono" id="footerName">Your Full Name</span>
+      <span class="ruler-sep">·</span>
+      <span class="muted">Assembled like a shared design file</span>
+    </div>
+    <a href="#hero" class="mono footer-top-link">Back to top ↑</a>
+  </footer>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
